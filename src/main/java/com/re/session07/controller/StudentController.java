@@ -1,5 +1,6 @@
 package com.re.session07.controller;
 
+import com.re.session07.dto.StudentSearchDto;
 import com.re.session07.dto.request.StudentRequestDto;
 import com.re.session07.dto.response.StudentResponseDto;
 import com.re.session07.service.StudentService;
@@ -13,6 +14,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.net.URI;
@@ -33,6 +35,14 @@ public class StudentController {
     @GetMapping("/{id}")
     public ResponseEntity<?> getStudent(@PathVariable Long id) {
         return ResponseEntity.ok(studentService.getStudent(id));
+    }
+
+    @GetMapping("/search")
+    public ResponseEntity<List<StudentSearchDto>> searchStudents(
+            @RequestParam(value = "studentName", required = false, defaultValue = "") String studentName) {
+
+        List<StudentSearchDto> result = studentService.searchStudentsByName(studentName);
+        return ResponseEntity.ok(result);
     }
 
     @PostMapping

@@ -1,5 +1,6 @@
 package com.re.session07.service.impl;
 
+import com.re.session07.dto.StudentSearchDto;
 import com.re.session07.mapper.StudentMapper;
 import com.re.session07.dto.request.StudentRequestDto;
 import com.re.session07.dto.response.StudentResponseDto;
@@ -10,6 +11,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -28,6 +30,27 @@ public class StudentServiceImpl implements StudentService {
         return studentRepository.findById(id)
                 .map(studentMapper::toDto)
                 .orElse(null);
+    }
+
+    @Override
+    public List<StudentSearchDto> searchStudentsByName(String studentName) {
+        List<Student> students = studentRepository.findByNameContainingIgnoreCase(studentName);
+//        throw new NullPointerException(); // simulate error for learning prompting fix issue
+
+        // simulate for learning prompt to write API Endpoint
+//        return students.stream()
+//                .map(student -> new StudentSearchDto(
+//                        student.getId(),
+//                        student.getName(),
+//                        student.getScore(),
+//                        student.getCreatedAt()
+//                ))
+//                .collect(Collectors.toList());
+
+        // simulate for learning prompt to refactoring code
+        return students.stream()
+                .map(studentMapper::toStudentSearchDto)
+                .collect(Collectors.toList());
     }
 
     @Override

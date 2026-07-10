@@ -1,5 +1,6 @@
 package com.re.session07.mapper.impl;
 
+import com.re.session07.dto.StudentSearchDto;
 import com.re.session07.mapper.StudentMapper;
 import com.re.session07.dto.request.StudentRequestDto;
 import com.re.session07.dto.response.StudentResponseDto;
@@ -39,5 +40,18 @@ public class StudentMapperImpl implements StudentMapper {
         return entities.stream()
                 .map(this::toDto)
                 .collect(Collectors.toList());
+    }
+
+    public StudentSearchDto toStudentSearchDto(Student student) {
+        if (student == null) {
+            return null;
+        }
+
+        return new StudentSearchDto(
+                student.getId(),
+                student.getName(),
+                student.getScore(),
+                student.getCreatedAt()
+        );
     }
 }

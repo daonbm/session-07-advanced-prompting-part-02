@@ -1,15 +1,12 @@
 package com.re.session07.controller;
 
-//@GetMapping
-//public ResponseEntity<List<?>> getStudents() {
-//    return ResponseEntity.ok(studentService.getStudents());
-//}
-
+import com.re.session07.dto.StudentSearchDto;
 import com.re.session07.dto.response.StudentResponseDto;
 import com.re.session07.service.StudentService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.http.MediaType;
@@ -17,8 +14,10 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.time.LocalDate;
+import java.util.Arrays;
 import java.util.List;
 
+import static org.hamcrest.Matchers.hasSize;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
@@ -56,5 +55,23 @@ public class StudentControllerTest {
                         .value("dao@gmail.com"))
                 .andExpect(jsonPath("$.length()")
                         .value(1));
+    }
+
+    @Test
+    @DisplayName("GET /api/v1/students/search - Nên trả về danh sách sinh viên khi tìm kiếm hợp lệ")
+    void searchStudents_ShouldReturnListOfStudents_WhenNameMatches() throws Exception {
+        String searchName = "Minh";
+        StudentSearchDto student1 = new StudentSearchDto(1L, "Nguyễn Minh", 8.5, LocalDate.now());
+        StudentSearchDto student2 = new StudentSearchDto(2L, "Trần Minh", 7.0, LocalDate.now());
+        List<StudentSearchDto> mockResult = Arrays.asList(student1, student2);
+
+        Mockito.when(studentService.searchStudentsByName(searchName)).thenReturn(mockResult);
+
+        mockMvc.perform(get("/search")
+                        .param("studentName", searchName)
+                        .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isOk())
+                .andExpect(content().contentType(MediaType.APPLICATION_JSON))
+                .andExpect(jsonPath("$", hasSize(2)));
     }
 }
