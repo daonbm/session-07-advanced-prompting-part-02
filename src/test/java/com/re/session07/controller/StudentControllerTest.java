@@ -58,7 +58,7 @@ public class StudentControllerTest {
     }
 
     @Test
-    @DisplayName("GET /api/v1/students/search - Nên trả về danh sách sinh viên khi tìm kiếm hợp lệ")
+    @DisplayName("GET /api/students/search - Nên trả về danh sách sinh viên khi tìm kiếm hợp lệ")
     void searchStudents_ShouldReturnListOfStudents_WhenNameMatches() throws Exception {
         String searchName = "Minh";
         StudentSearchDto student1 = new StudentSearchDto(1L, "Nguyễn Minh", 8.5, LocalDate.now());
@@ -67,7 +67,7 @@ public class StudentControllerTest {
 
         Mockito.when(studentService.searchStudentsByName(searchName)).thenReturn(mockResult);
 
-        mockMvc.perform(get("/search")
+        mockMvc.perform(get("/api/students/search")
                         .param("studentName", searchName)
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
